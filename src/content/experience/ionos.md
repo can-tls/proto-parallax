@@ -3,7 +3,7 @@ company: IONOS SE
 role: Junior Ruby Developer
 location: Karlsruhe
 period: Dez. 2021 - Juni 2022
-order: 3
+order: 5
 ---
 
 Bei IONOS lag der Fokus auf der Weiterentwicklung und Stabilisierung von Weboberflächen und API's für Datacenter Software

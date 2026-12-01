@@ -57,12 +57,12 @@ const renderedEducation = await Promise.all(
           <div class="card">
             <header class="card-head">
               <div>
-                <p class="role">{entry.data.role}</p>
+                {entry.data.role ? <p class="role">{entry.data.role}</p> : null}
                 <h3>{entry.data.company}</h3>
               </div>
 
               <div class="meta">
-                <p>{entry.data.location}</p>
+                {entry.data.location ? <p>{entry.data.location}</p> : null}
                 {entry.data.period ? <p>{entry.data.period}</p> : null}
               </div>
             </header>
@@ -83,14 +83,15 @@ const renderedEducation = await Promise.all(
       renderedEducation.map(({ entry, Content }) => (
         <article class="experience-item">
           <div class="card">
-            <header class="card-head">
+            <header class:list={["card-head", { "has-institution": entry.data.institution }]}>
               <div>
                 <h3>{entry.data.type}</h3>
+                {entry.data.institution ? <p class="institution">{entry.data.institution}</p> : null}
               </div>
 
               <div class="meta">
-                <p>{entry.data.location}</p>
-                {entry.data.period ? <p>{entry.data.period}</p> : null}
+                {entry.data.location ? <p class="location">{entry.data.location}</p> : null}
+                {entry.data.period ? <p class="period">{entry.data.period}</p> : null}
               </div>
             </header>
 
@@ -119,8 +120,8 @@ const renderedEducation = await Promise.all(
 
   h2 {
     margin: 0;
-    font-size: 1.25rem;
-    line-height: 0.2;
+    font-size: 1.3rem;
+    line-height: 1.1;
   }
 
   .timeline {
@@ -148,20 +149,20 @@ const renderedEducation = await Promise.all(
 
   .role {
     margin: 0 0 4px;
-    font-size: 0.86rem;
+    font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
 
   h3 {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     line-height: 1.2;
   }
 
   .meta {
     text-align: right;
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     line-height: 1.4;
   }
 
@@ -170,14 +171,39 @@ const renderedEducation = await Promise.all(
     white-space: nowrap;
   }
 
+  .has-institution {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 20px;
+    align-items: baseline;
+  }
+
+  .has-institution > div {
+    display: contents;
+  }
+
+  .institution {
+    grid-area: 2 / 1;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+
+  .has-institution .location {
+    grid-area: 1 / 2;
+  }
+
+  .has-institution .period {
+    grid-area: 2 / 2;
+  }
+
   .content :global(p) {
     margin: 0;
-    line-height: 1.2;
-    font-size: 0.7rem;
+    line-height: 1.3;
+    font-size: 0.8rem;
   }
 
   .summary {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     margin-bottom: -0.5rem;
   }
 
@@ -186,7 +212,7 @@ const renderedEducation = await Promise.all(
     padding: 0.4rem 0 0 1.2rem;
     display: flex;
     flex-direction: column;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
   }
 
   .content :global(li) {
@@ -194,11 +220,11 @@ const renderedEducation = await Promise.all(
   }
 
   @media (max-width: 720px) {
-    .card-head {
+    .card-head:not(.has-institution) {
       flex-direction: column;
     }
 
-    .meta {
+    .card-head:not(.has-institution) .meta {
       text-align: left;
     }
   }
@@ -208,5 +234,36 @@ const renderedEducation = await Promise.all(
   }
   .education-title {
     padding: 0.4rem 0;
+  }
+
+  @media print {
+    .experience-section,
+    .timeline,
+    .card,
+    .content :global(ul) {
+      display: block;
+    }
+
+    .experience-section > * + * {
+      margin-top: 18px;
+    }
+
+    .timeline > * + * {
+      margin-top: 20px;
+    }
+
+    .card-head + .content {
+      margin-top: 10px;
+    }
+
+    .experience-item {
+      break-inside: avoid;
+    }
+
+    .section-head,
+    .divider,
+    .card-head {
+      break-after: avoid;
+    }
   }
 </style>

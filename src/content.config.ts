@@ -9,8 +9,8 @@ const experience = defineCollection({
   }),
   schema: z.object({
     company: z.string(),
-    role: z.string(),
-    location: z.string(),
+    role: z.string().optional(),
+    location: z.string().optional(),
     period: z.string().optional(),
     order: z.number().int(),
   }),
@@ -23,7 +23,8 @@ const education = defineCollection({
   }),
   schema: z.object({
     type: z.string(),
-    location: z.string(),
+    institution: z.string().optional(),
+    location: z.string().optional(),
     period: z.string().optional(),
     order: z.number().int(),
   }),

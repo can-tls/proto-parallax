@@ -29,18 +29,22 @@
   }
 
   .cv {
+    --sidebar-width: 260px;
+    --sidebar-background: #3f4a54;
+    --content-background: rgba(233, 230, 230, 0.596);
     display: flex;
     width: 210mm;
     height: 297mm;
     margin: auto;
-    background: rgba(233, 230, 230, 0.596);
+    background: var(--content-background);
     color: #111827;
   }
 
   .sidebar {
+    box-sizing: border-box;
     flex-shrink: 0;
-    width: 220px;
-    background: #3f4a54;
+    width: var(--sidebar-width);
+    background: var(--sidebar-background);
     color: white;
     padding: 20px;
   }
@@ -49,5 +53,51 @@
     flex: 1;
     overflow: auto;
     padding: 1.2rem;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  @media print {
+    html,
+    body {
+      height: auto;
+    }
+
+    .cv {
+      position: relative;
+      isolation: isolate;
+      display: block;
+      height: auto;
+      min-height: 297mm;
+      background: none;
+      print-color-adjust: exact;
+    }
+
+    .cv::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to right,
+        var(--sidebar-background) var(--sidebar-width),
+        var(--content-background) var(--sidebar-width)
+      );
+    }
+
+    .sidebar {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .content {
+      margin-left: var(--sidebar-width);
+      overflow: visible;
+      box-decoration-break: clone;
+    }
   }
 </style>

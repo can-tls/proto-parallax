@@ -3,7 +3,7 @@ company: VGV
 role: Fullstack Developer
 location: Berlin
 period: July 2022 - Okt. 2024
-order: 2
+order: 4
 ---
 
 Im Projektumfeld von VGV habe ich an funktionalen Webanwendungen gearbeitet und bestehende Strukturen schrittweise verbessert.
