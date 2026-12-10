@@ -1,14 +1,14 @@
 ---
 company: Charité
 location: Berlin
-role: Mitglied im Forschungsteam Diagnost-X für iGEM
+role: Leiter der Laborprozesse im Forschungsteam Diagnost-X für iGEM
 period: 2017 - 2018
 order: 7
 ---
 
-Während des Biotechnologiestudiums.
+Entwicklung eines kostengünstigen, einfach anzuwendenden Tests zum Nachweis einer Infektion mit dem Bandwurm Taenia solium
 
-- Professionalisierung der Abläufe
 - Einführung von Prozessen und Einarbeitung von Laboranten
 - Durchführung und Fehlerbehebung bei der PCR
 - Aufreinigung und Auswertung des Produkts
+- Professionalisierung der Abläufe
