@@ -39,6 +39,17 @@ const renderedEducation = await Promise.all(
     };
   }),
 );
+
+const educationSections = [
+  {
+    title: "Ausbildung",
+    entries: renderedEducation.filter(({ entry }) => !entry.data.additionalQualification),
+  },
+  {
+    title: "Weiterbildung / Zusatzqualifikationen",
+    entries: renderedEducation.filter(({ entry }) => entry.data.additionalQualification),
+  },
+];
 ---
 
 <section class="experience-section" aria-labelledby="experience-title">
@@ -75,31 +86,35 @@ const renderedEducation = await Promise.all(
       ))
     }
 
-    <div class="divider"></div>
-    <div class="section-head">
-      <h2 class="education-title">Ausbildung</h2>
-    </div>
     {
-      renderedEducation.map(({ entry, Content }) => (
-        <article class="experience-item">
-          <div class="card">
-            <header class:list={["card-head", { "has-institution": entry.data.institution }]}>
-              <div>
-                <h3>{entry.data.type}</h3>
-                {entry.data.institution ? <p class="institution">{entry.data.institution}</p> : null}
-              </div>
-
-              <div class="meta">
-                {entry.data.location ? <p class="location">{entry.data.location}</p> : null}
-                {entry.data.period ? <p class="period">{entry.data.period}</p> : null}
-              </div>
-            </header>
-
-            <div class="content">
-              <Content />
-            </div>
+      educationSections.filter(({ entries }) => entries.length > 0).map(({ title, entries }) => (
+        <>
+          <div class="divider"></div>
+          <div class="section-head">
+            <h2 class="education-title">{title}</h2>
           </div>
-        </article>
+          {entries.map(({ entry, Content }) => (
+            <article class="experience-item">
+              <div class="card">
+                <header class:list={["card-head", { "has-institution": entry.data.institution }]}>
+                  <div>
+                    <h3>{entry.data.type}</h3>
+                    {entry.data.institution ? <p class="institution">{entry.data.institution}</p> : null}
+                  </div>
+
+                  <div class="meta">
+                    {entry.data.location ? <p class="location">{entry.data.location}</p> : null}
+                    {entry.data.period ? <p class="period">{entry.data.period}</p> : null}
+                  </div>
+                </header>
+
+                <div class="content">
+                  <Content />
+                </div>
+              </div>
+            </article>
+          ))}
+        </>
       ))
     }
   </div>
@@ -249,7 +264,11 @@ const renderedEducation = await Promise.all(
     }
 
     .timeline > * + * {
-      margin-top: 20px;
+      margin-top: 12px;
+    }
+
+    .education-title {
+      padding: 0;
     }
 
     .card-head + .content {

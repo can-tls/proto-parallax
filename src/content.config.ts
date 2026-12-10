@@ -24,6 +24,7 @@ const education = defineCollection({
   schema: z.object({
     type: z.string(),
     institution: z.string().optional(),
+    additionalQualification: z.boolean().default(false),
     location: z.string().optional(),
     period: z.string().optional(),
     order: z.number().int(),

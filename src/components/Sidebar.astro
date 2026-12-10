@@ -3,6 +3,14 @@ import { profile } from "../data/profile";
 import { skills } from "../data/skills";
 import Icon from "./Icons.astro";
 import CustomImage from "./DynamicImage.astro";
+
+const skillLevels: Record<number, string> = {
+  1: "Grundkenntnisse",
+  2: "Gut",
+  3: "Fortgeschritten",
+  4: "Sehr gut",
+  5: "Experte",
+};
 ---
 
 <section class="sidebar-card" aria-label="Persönliche Daten">
@@ -69,11 +77,7 @@ import CustomImage from "./DynamicImage.astro";
         <li class="skill">
           <span>{skill.name}</span>
 
-          <div class="rating">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <span class={index < skill.level ? "dot active" : "dot"} />
-            ))}
-          </div>
+          <span class="rating">{skillLevels[skill.level]}</span>
         </li>
       ))
     }
@@ -161,23 +165,14 @@ import CustomImage from "./DynamicImage.astro";
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 0.5rem;
     margin-bottom: 0.5rem;
   }
 
   .rating {
-    display: flex;
-    gap: 4px;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #333;
-  }
-
-  .dot.active {
-    background: #cfcfcf;
+    font-size: 0.9rem;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.85);
   }
 
   .page {
