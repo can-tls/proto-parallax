@@ -12,7 +12,7 @@ export const profile = {
   phone: "+491794107700",
 
   summary:
-    "Engagierter Fullstack Entwickler mit 4 Jahren Erfahrung in der Webentwicklung. Ein gutes Auge für optimierbare Geschäftsprozesse und viel Engagement die Firma voran zu bringen. Leidenschaftlich daran interessiert, innovative Lösungen zu schaffen und die Benutzererfahrung zu verbessern. Schwerpunkt meiner bisherigen Arbeit liegt auf der Benutzeroberflächen- und Schnittstellenentwicklung. Ich bin ein Teamplayer, der gerne in agilen Umgebungen arbeitet und stets bestrebt ist, qualitativ hochwertige Softwarelösungen zu liefern.",
+    "Engagierter Fullstack Entwickler mit 4 Jahren Erfahrung in der Webentwicklung. Ein gutes Auge für optimierbare Geschäftsprozesse und viel Engagement die Firma voran zu bringen. Leidenschaftlich daran interessiert, innovative Lösungen zu schaffen und die Benutzererfahrung zu verbessern. Schwerpunkt meiner bisherigen Arbeit liegt auf der Benutzeroberflächen- und Schnittstellenentwicklung. Ich bin ein Teamplayer, der gerne in agilen Umgebungen arbeitet und stets bestrebt ist, qualitativ hochwertige Softwarelösungen zu liefern. Ich bilde mich stetig in DevOps, Netzwerksicherheit, Netzwerktechnologie sowie KI- und Cloud-Entwicklung weiter.",
 
   knowledge:
     "Docker, Java, Spring, Tailwind CSS, Node.js, Express, Ruby on Rails, PostgreSQL, MongoDB, TDD, Scrum, DevOps, CI/CD, GitHub Actions, CMS, REST-APIs, Atlassian",
